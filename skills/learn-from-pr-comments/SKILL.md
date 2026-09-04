@@ -133,13 +133,13 @@ Hold the drafting to these limits:
 - **Cap volume.** Aim for at most ~1–2 additions per profile per run. If more survive, keep the
   highest-value ones and list the rest as deferred for the human to decide, rather than bulk-adding.
 
-## Step 6 — Adversarial pass via `codex:rescue` (optional)
+## Step 6 — Adversarial pass via pi (optional)
 
-Invoke the **`codex:rescue`** skill (via the Skill tool). Hand it your candidate list and the target
-profiles, and ask it to **kill** each proposed rule: argue it is already covered, too narrow to
-generalize, or would overshadow its siblings. Fold in convincing refutations — demote a rule to
-ALREADY-COVERED or drop it. Keep a proposal where its critique isn't convincing; you have the final
-say. If `codex:rescue` reports Codex is unavailable, note that and proceed.
+Check `command -v pi`. If available, run an adversarial pass via the pi CLI in JSON mode — hand it
+your candidate list and the target profiles, and ask it to **kill** each proposed rule: argue it is
+already covered, too narrow to generalize, or would overshadow its siblings. Fold in convincing
+refutations — demote a rule to ALREADY-COVERED or drop it. Keep a proposal where its critique isn't
+convincing; you have the final say. If pi is unavailable, note that and proceed.
 
 ## Step 7 — Write the proposal and present for approval
 

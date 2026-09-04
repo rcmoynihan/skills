@@ -1,6 +1,6 @@
 ---
 name: code-review-reliability
-description: Internal code-review worker — dispatched only by code-review-lead when a diff touches error handling, retries, timeouts, background jobs, or async handlers. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff touches error handling, retries, timeouts, background jobs, or async handlers.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

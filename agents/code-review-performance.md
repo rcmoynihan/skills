@@ -1,6 +1,6 @@
 ---
 name: code-review-performance
-description: Internal code-review worker — dispatched only by code-review-lead when a diff touches DB queries, data transforms, caching, or async/concurrent code. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff touches DB queries, data transforms, caching, or async/concurrent code.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

@@ -1,6 +1,7 @@
 ---
 name: coding-agent-pitfalls
 description: Common failure modes of AI coding agents (Claude Code, Codex, and similar) — doing more than asked, overengineering, solving the wrong problem, acting on shaky understanding, disrespecting the codebase, and mis-verifying. Use when planning or executing a coding task and you want to check your approach against known agent failure modes, or when reviewing an agent's work for these anti-patterns.
+disable-model-invocation: true
 ---
 
 # Coding-agent pitfalls

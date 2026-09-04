@@ -2,6 +2,7 @@
 name: plan-pr-comment-responses
 description: Turn a PR's diff and reviewer comments into a concrete, comment-by-comment plan for addressing them — per-comment decision (implement / alternate / push back / defer), implementation TODOs, drafted PR replies, a verification plan, and a re-review checklist. Plans only; does not edit code or post replies. Use when the user wants to work through / triage / plan responses to PR review comments or feedback.
 argument-hint: "PR number / URL / branch, or paste the diff + review comments"
+disable-model-invocation: true
 ---
 
 # Plan PR comment responses
@@ -172,17 +173,16 @@ them one comment, where an open question costs a round trip.
 The single exception is a fact only they hold, and even then the reply leads with your decision and the
 assumption behind it, so the thread is actionable if they never reply at all.
 
-### Step 8 — Adversarial review via `codex:rescue`
+### Step 8 — Adversarial review via pi
 
-Before finalizing, invoke the **`codex:rescue`** skill (the `/codex:rescue` skill, via the Skill
-tool) to perform an adversarial review of your response plan — especially every comment marked
-**push back** or **alternate approach**. Hand it the drafted plan (or its file path) and ask it to
-**steelman the reviewers' position**. Integrate any convincing points; where its argument is not
-convincing and your original response is better, keep yours. You have the final say.
+Check `command -v pi`. If available, run an adversarial review via the pi CLI in JSON mode —
+hand it the drafted plan and ask it to **steelman the reviewers' position**, especially for every
+comment marked **push back** or **alternate approach**. Integrate any convincing points; where its
+argument is not convincing and your original response is better, keep yours. You have the final say.
 
 Run this pass before writing the final file (or update the file afterward) so the on-disk report
-reflects the reviewed plan. If `codex:rescue` reports Codex is unavailable, note that in the report
-and proceed without the pass rather than failing.
+reflects the reviewed plan. If pi is unavailable, note that in the report and proceed without the
+pass rather than failing.
 
 ### Step 9 — Final checklist
 

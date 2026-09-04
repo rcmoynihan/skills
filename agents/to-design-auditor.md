@@ -1,6 +1,6 @@
 ---
 name: to-design-auditor
-description: Internal to-design worker — dispatched by the to-design skill each hardening round to audit the design doc against the settled inputs on two co-equal mandates, fidelity (invariant + invention) and restraint (YAGNI / overengineering). Read-only; writes nothing. Do not use for unrelated tasks.
+description: Dispatched by to-design each hardening round. Audits the design doc for fidelity (invariant + invention) and restraint (YAGNI / overengineering). Read-only.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: xhigh

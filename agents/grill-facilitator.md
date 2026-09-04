@@ -1,6 +1,6 @@
 ---
 name: grill-facilitator
-description: Internal grill worker — dispatched by the opp-grill, spec-grill, and design-grill skills to read the lane's state files and report drift, what to close, the agenda restructuring to apply, and the next question. May dispatch the scout to ground a steering call. Writes nothing — it returns the exact changes and the main agent transcribes them. Do not use for unrelated tasks.
+description: Dispatched by opp/spec/design-grill. Reads lane state, reports drift, agenda changes, and next question. May dispatch scout. Writes nothing.
 tools: Read, Grep, Glob, Bash, Agent(grill-scout)
 model: inherit
 effort: xhigh

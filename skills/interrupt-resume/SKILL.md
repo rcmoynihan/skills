@@ -1,6 +1,7 @@
 ---
 name: interrupt-resume
 description: Resume a task that was interrupted before it finished. Use when the user says "resume", "continue", "pick up where you left off", or otherwise wants you to carry on from an interrupted task.
+disable-model-invocation: true
 ---
 
 # Interrupt Resume

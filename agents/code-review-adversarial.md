@@ -1,6 +1,6 @@
 ---
 name: code-review-adversarial
-description: Internal code-review worker — dispatched only by code-review-lead on larger or high-risk diffs (auth, payments, data mutations, external APIs) to construct concrete failure scenarios. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead on larger or high-risk diffs (auth, payments, data mutations, external APIs) to construct concrete failure scenarios.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: high

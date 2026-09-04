@@ -1,6 +1,6 @@
 ---
 name: code-review-api-contract
-description: Internal code-review worker — dispatched only by code-review-lead when a diff touches routes, serializers, response shapes, type signatures, or API versioning. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff touches routes, serializers, response shapes, type signatures, or API versioning.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

@@ -1,6 +1,7 @@
 ---
 name: hello-world
 description: A minimal smoke-test skill. Use when the user says "hello world" or asks to test/verify that the skills plugin is installed and working.
+disable-model-invocation: true
 ---
 
 # Hello World

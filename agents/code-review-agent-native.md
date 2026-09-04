@@ -1,6 +1,6 @@
 ---
 name: code-review-agent-native
-description: Internal code-review worker — dispatched only by code-review-lead when a diff adds or changes user-facing actions or agent/tool surfaces, to check agent-accessibility parity. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff adds or changes user-facing actions or agent/tool surfaces, to check agent-accessibility parity.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

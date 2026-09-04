@@ -1,6 +1,6 @@
 ---
 name: code-review-security
-description: Internal code-review worker — dispatched only by code-review-lead when a diff touches auth, endpoints, user input, permissions, or secrets. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff touches auth, endpoints, user input, permissions, or secrets.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: high

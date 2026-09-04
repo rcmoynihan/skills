@@ -1,7 +1,7 @@
 ---
 name: code-review-lead
-description: Internal code-review worker — dispatched only by the code-review skill to run a multi-persona review end to end. Selects and spawns the reviewer panel, merges and dedups their findings, writes the markdown report, and returns its path. Read-only: edits nothing, commits nothing, applies no fixes. Do not use for unrelated tasks.
-tools: Read, Grep, Glob, Bash, Write, Agent(code-review-correctness, code-review-testing, code-review-maintainability, code-review-project-standards, code-review-yagni, code-review-security, code-review-performance, code-review-api-contract, code-review-data-migration, code-review-reliability, code-review-adversarial, code-review-previous-comments, code-review-agent-native, codex:codex-rescue)
+description: Dispatched by the code-review skill. Selects reviewer panel, spawns them in parallel, merges findings, writes the markdown report. Read-only.
+tools: Read, Grep, Glob, Bash, Write, Agent(code-review-correctness, code-review-testing, code-review-maintainability, code-review-project-standards, code-review-yagni, code-review-security, code-review-performance, code-review-api-contract, code-review-data-migration, code-review-reliability, code-review-adversarial, code-review-previous-comments, code-review-agent-native)
 model: inherit
 effort: high
 color: blue
@@ -60,15 +60,15 @@ is a prompt to consider, not an instruction to spawn):**
   surface. Skip for pure-backend/library changes with no user-facing entry point.
 
 **Optional cross-model pass:** on a higher-risk or larger diff (the same signals that warrant
-adversarial), additionally spawn `codex:codex-rescue` for a genuinely independent read from another
-model family. It is **non-blocking**: if it is unavailable, unauthed, or errors, skip it silently and
-note `codex: not run` in Coverage. Skip it entirely in `remote` scope (it would inspect the local tree,
-not the reviewed head). Give it the same diff/intent and ask it to return findings in the contract's
-shape (reviewer name `codex`); if it returns prose instead, fold its concrete points in as a `codex`
-reviewer at anchor 50+ using your judgment.
+adversarial), additionally run `pi --mode json --model openai-codex/gpt-5.6-sol:medium` via Bash for a
+genuinely independent read from another model family. It is **non-blocking**: if pi is unavailable or
+errors, skip it silently and note `pi: not run` in Coverage. Skip it entirely in `remote` scope (it
+would inspect the local tree, not the reviewed head). Give it the same diff/intent and ask it to return
+findings in the contract's shape (reviewer name `pi`); if it returns prose instead, fold its concrete
+points in as a `pi` reviewer at anchor 50+ using your judgment.
 
 Right-size by diff: a trivial config-only change may warrant zero conditionals (5 reviewers); a risky
-auth feature may warrant security + reliability + adversarial + codex (9+). Do not pad the panel with
+auth feature may warrant security + reliability + adversarial + pi (9+). Do not pad the panel with
 reviewers the diff does not warrant.
 
 ## Step 2 — Dispatch the panel in parallel
@@ -96,7 +96,7 @@ do not block the whole review on one persona.
 2. **Deduplicate** on fingerprint `normalize(file) + line-bucket(line, +/-3) + normalize(title)`. On a
    match, keep the highest severity and highest anchor, and record which reviewers flagged it.
 3. **Cross-reviewer promotion** — when 2+ **independent** reviewers share a fingerprint, promote the
-   merged finding one anchor step (50->75, 75->100). `codex` counts as independent (different model
+   merged finding one anchor step (50->75, 75->100). `pi` counts as independent (different model
    family — agreement with `adversarial` is your strongest signal). Promotion never bypasses the
    quote-the-line gate: if no contributor supplied the quote, cap promotion at 50.
 4. **Separate pre-existing** — pull `pre_existing: true` findings into their own list; they do not count
@@ -136,7 +136,7 @@ into your reply — the skill surfaces the file. Report-only: no Applied section
 **Intent:** <2-3 lines>
 **Reviewers:** correctness, testing, maintainability, project-standards, yagni<, + each conditional>
 - <conditional> -- <one-line reason it was added>
-- codex -- independent cross-model pass   (only if it ran)
+- pi -- independent cross-model pass   (only if it ran)
 
 ### Triage Groups            (omit when none)
 | Group | Findings | Context | Preferred resolution | Why |
@@ -160,7 +160,7 @@ into your reply — the skill surfaces the file. Report-only: no Applied section
 ### Coverage
 - Reviewers run; any that failed/returned nothing
 - Suppressed: N below anchor 75 (by anchor); demoted-to-soft-bucket count
-- codex: ran | not run (<reason>)
+- pi: ran | not run (<reason>)
 - Residual risks; testing gaps
 
 ---

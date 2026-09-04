@@ -1,6 +1,7 @@
 ---
 name: agent-orchestration
 description: Choose and coordinate agent architectures, from a single agent with tools up to full multi-agent orchestration. Covers when one agent suffices, the core orchestration patterns (sequential, concurrent, router, group chat, handoff, hierarchical, magentic), composable techniques (reflection, best-of-N, decompose-solve-merge), agent communication, context and state management, reliability, cost, security, and result aggregation. Use when designing an agent system and deciding how many agents it needs and how they coordinate.
+disable-model-invocation: true
 ---
 
 # Agent Orchestration
@@ -433,7 +434,7 @@ Reach for multiple agents when the work is genuinely separable (independent slic
 ### Harness subagent support
 
 - **Claude Code**: https://code.claude.com/docs/en/agents
-- **Codex CLI**: https://developers.openai.com/codex/subagents
+- **pi CLI (JSON mode)**: https://pi.dev/docs/latest/json
 - **OpenCode**: https://opencode.ai/docs/agents/
 - **pi.dev**: https://pi.dev/packages/pi-subagents
 

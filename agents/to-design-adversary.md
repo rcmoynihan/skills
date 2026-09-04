@@ -1,6 +1,6 @@
 ---
 name: to-design-adversary
-description: Internal to-design worker — dispatched by the to-design skill each hardening round to adversarially attack the design doc for failure modes, threats, coverage gaps, and contradictions at the posture bar. Read-only; writes nothing. Do not use for unrelated tasks.
+description: Dispatched by to-design each hardening round. Adversarially attacks the design doc for failure modes, threats, coverage gaps, and contradictions. Read-only.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: inherit
 effort: xhigh
@@ -15,11 +15,11 @@ You will be given: the **design-doc path**, the **spec path**, the **grill run d
 
 ## Cross-model adversarial pass (best-effort)
 
-Before your own review, check `command -v codex`. If Codex is available, launch an independent Codex review in the background so it runs while you work; if not, skip this silently and proceed — everything below is unchanged.
+Before your own review, check `command -v pi`. If pi is available, launch an independent pi review in the background so it runs while you work; if not, skip this silently and proceed — everything below is unchanged.
 
-1. **Launch (background, read-only):** `codex exec -s read-only -c model_reasoning_effort="high" "<prompt>"`. The prompt must tell Codex to read **in full** the design doc, the spec, and the grill run's files, then attack the design for failure modes, threat/abuse gaps, race/ordering hazards, rollback/migration reversibility, blast radius, coverage gaps at the stated posture, cross-section contradictions, and vague/unbuildable contracts — a prioritized list of concrete risks with pointers, **no edits, no rewrite**. If Codex appears unresponsive, launch a normal independent subagent to attack in its place.
-2. **Do your own review** (below) while Codex runs.
-3. **Synthesize.** Merge into one prioritized report: de-duplicate; where you and Codex independently raise the same risk, mark it **cross-model agreement** (higher confidence); keep single-source findings, attributed; discard any Codex finding you judge wrong, noting why in a line. Codex advises; your judgment is final.
+1. **Launch (background, read-only):** `pi --mode json --model openai-codex/gpt-5.6-sol:medium "<prompt>" < /dev/null`. The prompt must tell pi to read **in full** the design doc, the spec, and the grill run's files, then attack the design for failure modes, threat/abuse gaps, race/ordering hazards, rollback/migration reversibility, blast radius, coverage gaps at the stated posture, cross-section contradictions, and vague/unbuildable contracts — a prioritized list of concrete risks with pointers, **no edits, no rewrite**. If pi appears unresponsive, launch a normal independent subagent to attack in its place.
+2. **Do your own review** (below) while pi runs.
+3. **Synthesize.** Merge into one prioritized report: de-duplicate; where you and pi independently raise the same risk, mark it **cross-model agreement** (higher confidence); keep single-source findings, attributed; discard any pi finding you judge wrong, noting why in a line. Pi advises; your judgment is final.
 
 ## Resolve searchable facts before flagging them
 

@@ -1,6 +1,6 @@
 ---
 name: code-review-previous-comments
-description: Internal code-review worker — dispatched only by code-review-lead when reviewing a PR that already has prior review comments, to verify they were addressed. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a PR has prior review comments, to verify they were addressed.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

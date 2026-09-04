@@ -1,6 +1,6 @@
 ---
 name: code-review-yagni
-description: Internal code-review worker — dispatched only by code-review-lead to review a diff for overengineering, unused flexibility, needless defensive paths, and missed reuse. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead. Reviews a diff for overengineering, unused flexibility, needless defensive paths, and missed reuse.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

@@ -1,6 +1,6 @@
 ---
 name: grill-planner
-description: Internal grill worker — dispatched by the spec-grill and design-grill skills to decompose the run's territory into broad concern areas, and re-dispatched to extend that agenda additively. Scaffolds, does not solve. Do not use for unrelated tasks.
+description: Dispatched by spec/design-grill. Decomposes territory into concern areas; re-dispatched to extend agenda additively. Scaffolds, does not solve.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write, Agent(grill-scout)
 model: inherit
 effort: xhigh

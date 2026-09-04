@@ -1,6 +1,6 @@
 ---
 name: code-review-project-standards
-description: Internal code-review worker — dispatched only by code-review-lead to audit a diff against the project's own CLAUDE.md / AGENTS.md standards. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead. Audits a diff against the project's CLAUDE.md / AGENTS.md standards.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

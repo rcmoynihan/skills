@@ -1,6 +1,6 @@
 ---
 name: code-review-maintainability
-description: Internal code-review worker — dispatched only by code-review-lead to review a diff for structural quality and maintainability. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead. Reviews a diff for structural quality and maintainability.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

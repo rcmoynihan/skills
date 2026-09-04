@@ -1,6 +1,6 @@
 ---
 name: code-review-data-migration
-description: Internal code-review worker — dispatched only by code-review-lead when a diff includes migration files, schema dumps, or backfill/data-transform scripts. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead when a diff includes migration files, schema dumps, or backfill/data-transform scripts.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: medium

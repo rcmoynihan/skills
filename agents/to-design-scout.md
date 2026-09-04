@@ -1,6 +1,6 @@
 ---
 name: to-design-scout
-description: Internal to-design worker — dispatched ad-hoc by the to-design skill to ground one load-bearing design fact against reality (existing-system behavior, dependency guarantees, platform capabilities, established patterns). Returns a sourced brief; writes nothing. Do not use for unrelated tasks.
+description: Dispatched by to-design ad-hoc. Grounds one load-bearing design fact against reality (existing systems, dependency guarantees, platform capabilities). Returns a sourced brief; writes nothing.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: sonnet
 effort: high

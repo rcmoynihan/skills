@@ -1,6 +1,6 @@
 ---
 name: to-design-alternatives
-description: Internal to-design worker — dispatched by the to-design skill only when a critic flags a hand-waved ADR, to surface the real alternatives around one already-settled decision. Read-only; writes nothing. Do not use for unrelated tasks.
+description: Dispatched by to-design when a critic flags a hand-waved ADR. Surfaces the real alternatives around one settled decision. Read-only.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: inherit
 effort: high

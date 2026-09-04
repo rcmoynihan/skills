@@ -1,6 +1,6 @@
 ---
 name: execute-pr-response-plan
-description: Execute a response plan produced by plan-pr-comment-responses — implement every comment's TODOs, run the project's tests/validation until green, have codex:rescue verify the work matches the plan with no scope creep, commit + push, drive PR CI to green, then post the drafted replies and resolve every thread except push-backs / significant divergences. Use when the user wants to carry out / apply / ship an already-written PR response plan.
+description: Execute a response plan produced by plan-pr-comment-responses — implement every comment's TODOs, run the project's tests/validation until green, have pi verify the work matches the plan with no scope creep, commit + push, drive PR CI to green, then post the drafted replies and resolve every thread except push-backs / significant divergences. Use when the user wants to carry out / apply / ship an already-written PR response plan.
 argument-hint: "path to the response-plan .md (optional; defaults to the newest pr-*-response-plan.md in the plugin's temp dir)"
 disable-model-invocation: true
 ---
@@ -77,20 +77,18 @@ Run the project's tests, lint, and build (the commands from Step 2, plus any cas
 verification section calls out). Fix failures and re-run until green. Keep the final passing output
 to report later. **Do not proceed to commit on red local validation.**
 
-## Step 5 — Independent verification via `codex:rescue`
+## Step 5 — Independent verification via pi
 
-Invoke the **`codex:rescue`** skill (via the Skill tool). Hand it the plan file path **and** the
-working-tree diff (`git diff`), and ask it to verify:
+Check `command -v pi`. If available, run an independent verification via the pi CLI in JSON mode:
 
-1. **Coverage** — every `C#` item is addressed exactly as the plan outlined (or correctly recorded
-   as no-code / pushed-back / deferred).
-2. **No scope creep** — nothing in the diff that the plan didn't call for.
-3. **Nothing unexpected** — no stray debug code, unrelated edits, commented-out blocks, or secrets.
+```
+pi --mode json --model openai-codex/gpt-5.6-sol:medium "Given this plan and diff, verify: (1) every C# item is addressed exactly as planned or correctly recorded as no-code/pushed-back/deferred, (2) nothing in the diff the plan didn't call for, (3) no stray debug code, unrelated edits, commented-out blocks, or secrets. Return a list of findings." < /dev/null
+```
 
-Treat its findings as a punch list: fix genuine gaps, revert scope creep, and correct or justify
-flagged divergences. Keep your approach where its critique isn't convincing — you have the final
-say. If you change anything, re-run Step 4. If `codex:rescue` reports Codex is unavailable, note
-that and proceed.
+Pipe the plan file and `git diff` output into the prompt. Treat its findings as a punch list: fix
+genuine gaps, revert scope creep, and correct or justify flagged divergences. Keep your approach
+where its critique isn't convincing — you have the final say. If you change anything, re-run
+Step 4. If pi is unavailable, note that and proceed.
 
 ## Step 6 — Commit & push
 

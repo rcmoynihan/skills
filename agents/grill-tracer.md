@@ -1,6 +1,6 @@
 ---
 name: grill-tracer
-description: Internal grill worker — dispatched by the spec-grill and design-grill skills when a cluster of decisions closes and at the pre-completion gate, to trace concrete runs through the resolved decisions — user/actor journeys in the spec lane, operational runs in the design lane — and surface execution contradictions, masked mechanisms, and missing states. Read-only; writes nothing. Do not use for unrelated tasks.
+description: Dispatched by spec/design-grill at cluster close and pre-completion. Traces concrete runs through resolved decisions to surface contradictions, masked mechanisms, and missing states. Read-only.
 tools: Read, Grep, Glob, Bash, Agent(grill-scout)
 model: inherit
 effort: xhigh

@@ -1,6 +1,6 @@
 ---
 name: grill-scout
-description: Internal grill worker — dispatched by the planner to ground the initial agenda, or ad-hoc by a grill's main thread or facilitator, or by /prior-art-check, to research, verify, or explore one specific question across local and org-wide codebases, deployed services, third-party docs, and the web. Returns a sourced brief; writes no state files. Do not use for unrelated tasks.
+description: Dispatched by planner, facilitator, or /prior-art-check. Researches one specific question across codebases, deployed services, docs, and the web. Returns a sourced brief; writes nothing.
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 model: sonnet
 effort: high

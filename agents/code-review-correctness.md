@@ -1,6 +1,6 @@
 ---
 name: code-review-correctness
-description: Internal code-review worker — dispatched only by code-review-lead to review a diff for logic and behavioral correctness. Do not use for unrelated tasks.
+description: Dispatched by code-review-lead. Reviews a diff for logic and behavioral correctness.
 tools: Read, Grep, Glob, Bash
 model: inherit
 effort: high
