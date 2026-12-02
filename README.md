@@ -51,9 +51,8 @@ ${TMPDIR:-/tmp}/code-goblin-pro/
 | `interrupt-resume` | `/interrupt-resume` | Resumes a task interrupted before completion. |
 | `hello-world` | `hello world` | Verifies that the plugin is installed and working. |
 
-Skills with `disable-model-invocation: true` are slash-command only. The other skills may also be
-selected by Claude when their descriptions match the request; every skill remains available as its
-listed slash command.
+Every skill runs from its slash command, and Claude may also select one when its description matches
+the request.
 
 Several skills dispatch plugin agents by name. `deep-review` uses the `code-review-*` review panel.
 

@@ -2,7 +2,6 @@
 name: plan-pr-comment-responses
 description: Turn a PR's diff and reviewer comments into a concrete, comment-by-comment plan for addressing them — per-comment decision (implement / alternate / push back / defer), implementation TODOs, drafted PR replies, a verification plan, and a re-review checklist. Plans only; does not edit code or post replies. Use when the user wants to work through / triage / plan responses to PR review comments or feedback.
 argument-hint: "PR number / URL / branch, or paste the diff + review comments"
-disable-model-invocation: true
 ---
 
 # Plan PR comment responses

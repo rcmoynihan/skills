@@ -2,7 +2,6 @@
 name: execute-pr-response-plan
 description: Execute a response plan produced by plan-pr-comment-responses — implement every comment's TODOs, run the project's tests/validation until green, have pi verify the work matches the plan with no scope creep, commit + push, drive PR CI to green, then post the drafted replies and resolve every thread except push-backs / significant divergences. Use when the user wants to carry out / apply / ship an already-written PR response plan.
 argument-hint: "path to the response-plan .md (optional; defaults to the newest pr-*-response-plan.md in the plugin's temp dir)"
-disable-model-invocation: true
 ---
 
 # Execute a PR response plan

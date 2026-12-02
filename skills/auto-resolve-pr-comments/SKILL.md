@@ -2,7 +2,6 @@
 name: auto-resolve-pr-comments
 description: Autonomously resolve a PR's review comments end to end with no human review of the plan — runs plan-pr-comment-responses to produce the response plan, then immediately runs execute-pr-response-plan to implement, validate, verify, push, drive CI green, and post/resolve replies. Use when the user wants a PR's comments handled fully hands-off.
 argument-hint: "PR number / URL / branch"
-disable-model-invocation: true
 ---
 
 # Auto-resolve PR comments
