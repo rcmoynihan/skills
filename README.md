@@ -36,7 +36,7 @@ ${TMPDIR:-/tmp}/code-goblin-pro/
 
 | Skill | Invoke with | What it does |
 |---|---|---|
-| `code-review` | `/code-review` | Produces a multi-persona, report-only review of a branch or pull request. |
+| `deep-review` | `/deep-review` | Produces a multi-persona, report-only review of a branch or pull request. |
 | `post-review-comments` | `/post-review-comments` | Posts a completed review report's findings to a pull request, primarily as inline comments. |
 | `review-and-comment` | `/review-and-comment` | Runs a review and posts its findings without pausing for report review. |
 | `plan-pr-comment-responses` | `/plan-pr-comment-responses` | Turns pull-request review feedback into a comment-by-comment response and implementation plan. |
@@ -55,7 +55,7 @@ Skills with `disable-model-invocation: true` are slash-command only. The other s
 selected by Claude when their descriptions match the request; every skill remains available as its
 listed slash command.
 
-Several skills dispatch plugin agents by name. `code-review` uses the `code-review-*` review panel.
+Several skills dispatch plugin agents by name. `deep-review` uses the `code-review-*` review panel.
 
 ## Adding a skill
 

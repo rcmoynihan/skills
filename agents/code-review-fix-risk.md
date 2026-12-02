@@ -84,7 +84,7 @@ that fix in the PR under review.
 
 ## How you run
 
-You run inside a `code-review` subtree, dispatched by `code-review-lead` after it drafts the report.
+You run inside a `deep-review` subtree, dispatched by `code-review-lead` after it drafts the report.
 Its prompt gives you:
 
 - `run_dir` with `full.diff`, `intent.md`, and `merged-findings.json` (the primary findings with their

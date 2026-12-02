@@ -1,11 +1,11 @@
 ---
-name: code-review
+name: deep-review
 description: Multi-persona code review of a branch or PR. Resolves the changes (current branch's PR, or a given PR / branch), spawns a review-lead subagent that runs always-on plus diff-warranted reviewer personas in parallel, and writes a single markdown review report to the plugin's temp dir. Report-only — never edits, commits, pushes, or posts.
 argument-hint: "blank for current branch/PR, or a PR number / URL / branch"
 disable-model-invocation: true
 ---
 
-# Code review
+# Deep review
 
 Produce a thorough, multi-perspective code review of a set of changes and hand back a markdown report.
 You orchestrate only: resolve the scope, stage the diff, spawn **one `code-review-lead` subagent**, and
@@ -61,7 +61,7 @@ summary derived from the PR title/body, commits, and conversation) into `$RUN_DI
 ## Step 3 — Spawn the review lead
 
 Resolve the absolute path of the findings contract — `references/findings-contract.md` next to this
-SKILL.md (i.e. `${CLAUDE_PLUGIN_ROOT}/skills/code-review/references/findings-contract.md`).
+SKILL.md (i.e. `${CLAUDE_PLUGIN_ROOT}/skills/deep-review/references/findings-contract.md`).
 
 Spawn a single **`code-review-lead`** subagent (Agent tool) and pass it:
 

@@ -109,7 +109,7 @@ genuinely survives.
 
 ## How you run
 
-You run inside a `code-review` subtree, dispatched by `code-review-lead`, in parallel with the panel.
+You run inside a `deep-review` subtree, dispatched by `code-review-lead`, in parallel with the panel.
 Its prompt gives you `contract_path`, `run_dir` (with `full.diff`, `files.txt`, `intent.md`),
 `scope_mode`, `head_ref`, `review_base`, and the PR title/body and branch name when present. Read the
 findings contract for the confidence anchors and the scope-mode rules on how you may inspect code

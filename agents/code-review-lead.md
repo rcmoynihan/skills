@@ -1,6 +1,6 @@
 ---
 name: code-review-lead
-description: Dispatched by the code-review skill. Selects reviewer panel, spawns them in parallel, merges findings, writes the markdown report. Read-only.
+description: Dispatched by the deep-review skill. Selects reviewer panel, spawns them in parallel, merges findings, writes the markdown report. Read-only.
 tools: Read, Grep, Glob, Bash, Write, Agent(code-review-correctness, code-review-testing, code-review-maintainability, code-review-project-standards, code-review-yagni, code-review-security, code-review-performance, code-review-api-contract, code-review-data-migration, code-review-reliability, code-review-adversarial, code-review-previous-comments, code-review-agent-native, code-review-fix-risk, code-review-approach)
 model: inherit
 effort: high
