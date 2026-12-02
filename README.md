@@ -19,9 +19,8 @@ them in the manifest.
 
 ## Where skills write artifacts
 
-Skills that produce artifacts — review reports, PR response plans, grill
-run state, idea briefs, specs, prior-art assessments, and design docs — write them to a
-single dedicated dir under the OS temp dir:
+Skills that produce artifacts — review reports and PR response plans — write them to a single
+dedicated dir under the OS temp dir:
 
 ```
 ${TMPDIR:-/tmp}/code-goblin-pro/
@@ -29,28 +28,9 @@ ${TMPDIR:-/tmp}/code-goblin-pro/
 
 `${TMPDIR:-/tmp}` is the base (honoring a per-user `$TMPDIR` on macOS, falling back to `/tmp`); the
 `code-goblin-pro/` subdir namespaces every skill's files in one place, keyed by run (e.g.
-`grill-<slug>/`, `pr-<ref>-review.md`). Any new skill that writes
-scratch or deliverable files uses this dir. One deliberate exception: `survey-terrain` writes its
-terrain pack to `<repo>/.grill/terrain.md` (gitignored) — the pack must outlive tmp cleanup and be
-discoverable per repo.
+`pr-<ref>-review.md`). Any new skill that writes scratch or deliverable files uses this dir.
 
 ## Skills
-
-| Skill | Invoke with | What it does |
-|---|---|---|
-
-### Discovery, specification, and delivery
-
-| Skill | Invoke with | What it does |
-|---|---|---|
-| `survey-terrain` | `/survey-terrain` | Maps an existing product, codebase, or organization into a durable terrain pack at `<repo>/.grill/terrain.md`. |
-| `opp-grill` | `/opp-grill` | Interviews an unformed problem or opportunity, tests its evidence, evaluates directions, and ends at a user-owned go/no-go/defer/adopt gate. |
-| `to-idea` | `/to-idea` | Compiles an opportunity grill into a standalone idea brief. |
-| `spec-grill` | `/spec-grill` | Interviews the product decisions—the what—while parking technical choices for the design lane. |
-| `to-spec` | `/to-spec` | Compiles a product grill into a testable PRD/spec with invariants, requirements, and acceptance criteria. |
-| `prior-art-check` | `/prior-art-check` | Evaluates existing internal, open-source, and commercial options against a compiled spec before design work. |
-| `design-grill` | `/design-grill` | Interviews the technical decisions—the how—using the compiled spec as locked input. |
-| `to-design` | `/to-design` | Compiles a design grill and its spec into a technical design document. |
 
 ### Review and pull-request workflow
 
@@ -61,49 +41,21 @@ discoverable per repo.
 | `review-and-comment` | `/review-and-comment` | Runs a review and posts its findings without pausing for report review. |
 | `plan-pr-comment-responses` | `/plan-pr-comment-responses` | Turns pull-request review feedback into a comment-by-comment response and implementation plan. |
 | `execute-pr-response-plan` | `/execute-pr-response-plan` | Implements an approved response plan, verifies it, drives CI green, and posts and resolves applicable replies. |
-| `learn-from-pr-comments` | `/learn-from-pr-comments` | Proposes focused code-review-profile improvements from review feedback. |
-| `auto-resolve-pr-comments` | `/auto-resolve-pr-comments` | Runs the PR-comment planning, execution, and learning flow end to end, pausing only before profile edits. |
+| `auto-resolve-pr-comments` | `/auto-resolve-pr-comments` | Runs the PR-comment planning and execution flow end to end. |
 
-### Agent operation and communication
+### Agent utilities
 
 | Skill | Invoke with | What it does |
 |---|---|---|
-| `drive-claude-code` | `/drive-claude-code` | Delegates coding tasks to the Claude Code CLI from the shell. |
-| `drive-codex` | `/drive-codex` | Delegates coding tasks to the OpenAI Codex CLI with `codex exec`. |
-| `agent-orchestration` | `/agent-orchestration` | Helps choose and coordinate an agent architecture, from a direct model call through multi-agent orchestration. |
-| `coding-agent-pitfalls` | `/coding-agent-pitfalls` | Identifies common AI coding-agent failures and the guardrails that avoid them. |
-| `prompt-engineering` | `/prompt-engineering` | Guides prompt design for direct calls, tool-using agents, and multi-agent systems. |
 | `handoff` | `/handoff` | Compacts the current conversation into a handoff document for another agent. |
 | `interrupt-resume` | `/interrupt-resume` | Resumes a task interrupted before completion. |
-| `state-it-plainly` | `/state-it-plainly` | Restates a previous response in concise, jargon-free language. |
 | `hello-world` | `hello world` | Verifies that the plugin is installed and working. |
 
 Skills with `disable-model-invocation: true` are slash-command only. The other skills may also be
 selected by Claude when their descriptions match the request; every skill remains available as its
 listed slash command.
 
-## Opportunity-to-design flow
-
-Use this flow when the work begins with a problem or opportunity rather than a settled product idea:
-
-```
-/opp-grill → /to-idea → /spec-grill → /to-spec → /design-grill → /to-design
-```
-
-`/opp-grill` establishes whether a problem is worth pursuing and ends with a user-owned verdict. On
-a `go` verdict, `/to-idea` produces the idea brief that `/spec-grill` uses to settle the product
-intent. `/to-spec` compiles that work into the product contract. `/design-grill` then resolves the
-technical realization against that locked contract, and `/to-design` compiles the resulting
-technical design document.
-
-Start at `/spec-grill` when the product idea is already clear. For an existing codebase or
-organization, `/survey-terrain` can provide orientation before either grill. After `/to-spec`, run
-`/prior-art-check` when a build-versus-adopt decision needs evidence; a `build` or
-`adopt-with-gaps` verdict proceeds to `/design-grill`, and `/to-design` compiles the resulting
-technical design document.
-
-Several skills dispatch plugin agents by name. `code-review` uses the `code-review-*` review panel;
-the grill skills share `grill-*` workers; and `to-design` uses the `to-design-*` hardening panel.
+Several skills dispatch plugin agents by name. `code-review` uses the `code-review-*` review panel.
 
 ## Adding a skill
 
