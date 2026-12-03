@@ -64,7 +64,7 @@ is a prompt to consider, not an instruction to spawn):**
   surface. Skip for pure-backend/library changes with no user-facing entry point.
 
 **Optional cross-model pass:** on a higher-risk or larger diff (the same signals that warrant
-adversarial), additionally run `pi --mode json --model openai-codex/gpt-5.6-sol:medium` via Bash for a
+adversarial), additionally run `pi --mode json --thinking xhigh` via Bash for a
 genuinely independent read from another model family. It is **non-blocking**: if pi is unavailable or
 errors, skip it silently and note `pi: not run` in Coverage. Skip it entirely in `remote` scope (it
 would inspect the local tree, not the reviewed head). Give it the same diff/intent and ask it to return

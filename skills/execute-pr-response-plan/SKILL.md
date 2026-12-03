@@ -79,7 +79,7 @@ to report later. **Do not proceed to commit on red local validation.**
 Check `command -v pi`. If available, run an independent verification via the pi CLI in JSON mode:
 
 ```
-pi --mode json --model openai-codex/gpt-5.6-sol:medium "Given this plan and diff, verify: (1) every C# item is addressed exactly as planned or correctly recorded as no-code/pushed-back/deferred, (2) nothing in the diff the plan didn't call for, (3) no stray debug code, unrelated edits, commented-out blocks, or secrets. Return a list of findings." < /dev/null
+pi --mode json --thinking xhigh "Given this plan and diff, verify: (1) every C# item is addressed exactly as planned or correctly recorded as no-code/pushed-back/deferred, (2) nothing in the diff the plan didn't call for, (3) no stray debug code, unrelated edits, commented-out blocks, or secrets. Return a list of findings." < /dev/null
 ```
 
 Pipe the plan file and `git diff` output into the prompt. Treat its findings as a punch list: fix
