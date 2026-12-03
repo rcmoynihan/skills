@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Riley's personal collection of agent skills and resources.",
-    "version": "0.3.0"
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "code-goblin-pro",
       "description": "Riley's personal collection of agent skills and resources.",
-      "version": "0.3.0",
+      "version": "0.4.1",
       "author": {
         "name": "Riley Moynihan",
         "email": "riley.c.moynihan@gmail.com"
